@@ -1,6 +1,7 @@
 package org.repaso.hibernate;
 
 import org.hibernate.Session;
+import org.repaso.dto.EpisodioFichaDTO;
 import org.repaso.model.Serie;
 import org.repaso.util.HibernateUtil;
 
@@ -20,8 +21,22 @@ public class Metodos {
             }
         } catch (Exception e) {
             System.out.println("ERROR: " + e.getMessage());
-        } finally {
-            System.out.println("Fin del metodo A");
+        }
+    }
+
+    // metodo B
+    public void mostrarDTO() {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            String jpql = "select new org.repaso.dto.EpisodioFichaDTO(e.titulo, s.titulo) from Episodio e join e.serie s order by e.id ASC";
+
+            List<EpisodioFichaDTO> fichas = session.createQuery(jpql, EpisodioFichaDTO.class)
+                    .getResultList();
+
+            for (EpisodioFichaDTO ficha : fichas) {
+                System.out.println(ficha.tituloEpisodio() + " | " + ficha.tituloSerie());
+            }
+        } catch (Exception e) {
+            System.out.println("ERROR: " + e.getMessage());
         }
     }
 }

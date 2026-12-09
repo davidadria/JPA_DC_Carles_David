@@ -9,5 +9,7 @@ public class Main {
         // metodo A
         m.filtrarAnioEstreno(2024); // 2
         m.filtrarAnioEstreno(2018); // 0
+
+        m.mostrarDTO();
     }
 }
