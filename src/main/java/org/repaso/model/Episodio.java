@@ -16,7 +16,7 @@ public class Episodio {
     private int duracionMinutos;
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "serie_id",nullable = false)
-    private int series_id;
+    private Serie serie;
 
     protected Episodio() {}
 
@@ -52,11 +52,11 @@ public class Episodio {
         this.duracionMinutos = duracionMinutos;
     }
 
-    public int getSeries_id() {
-        return series_id;
+    public Serie getSerie() {
+        return serie;
     }
 
-    public void setSeries_id(int series_id) {
-        this.series_id = series_id;
+    public void setSerie(Serie serie) {
+        this.serie = serie;
     }
 }

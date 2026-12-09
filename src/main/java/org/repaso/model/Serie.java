@@ -2,6 +2,9 @@ package org.repaso.model;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "serie")
 public class Serie {
@@ -13,6 +16,9 @@ public class Serie {
 
     @Column(name = "anio_estreno", nullable = false)
     private int anio_estreno;
+
+    @OneToMany(mappedBy = "serie")
+    private List<Episodio> episodios = new ArrayList<>();
 
     public Serie(){
 
@@ -46,5 +52,13 @@ public class Serie {
 
     public void setAnio_estreno(int anio_estreno) {
         this.anio_estreno = anio_estreno;
+    }
+
+    public List<Episodio> getEpisodios() {
+        return episodios;
+    }
+
+    public void setEpisodios(List<Episodio> episodios) {
+        this.episodios = episodios;
     }
 }

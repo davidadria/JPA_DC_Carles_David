@@ -17,14 +17,14 @@ public class Metodos {
        try(Session session = HibernateUtil.getSessionFactory().openSession()){
                String jpql = "SELECT DISTINCT s FROM Serie s " +
                        "JOIN s.episodios e " +
-                       "WHERE e.duracion > :minimo";
+                       "WHERE e.duracionMinutos > :minimo";
 
                List<Serie> series = session.createQuery(jpql, Serie.class)
                        .setParameter("minimo", minimo)
                        .getResultList();
 
                for (Serie s : series) {
-                   System.out.println(s);
+                   System.out.println(s.getTitulo());
                }
 
        }catch (RuntimeException e){
