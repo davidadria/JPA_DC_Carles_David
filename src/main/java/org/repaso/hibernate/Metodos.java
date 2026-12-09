@@ -5,19 +5,28 @@ import org.repaso.model.Episodio;
 import org.repaso.model.Serie;
 import org.repaso.util.HibernateUtil;
 
+import java.util.List;
+
 public class Metodos {
 
     /**
      * C.Obtener series duplicados
      */
-    public static void obtenerSeries(){
+    public static void obtenerSeries(int minimo){
 
        try(Session session = HibernateUtil.getSessionFactory().openSession()){
-           //Creo una series
-           Serie serie = session.find(Serie.class,1);
-           if(serie!=null){
-               serie.get
-           }
+               String jpql = "SELECT DISTINCT s FROM Serie s " +
+                       "JOIN s.episodios e " +
+                       "WHERE e.duracion > :minimo";
+
+               List<Serie> series = session.createQuery(jpql, Serie.class)
+                       .setParameter("minimo", minimo)
+                       .getResultList();
+
+               for (Serie s : series) {
+                   System.out.println(s);
+               }
+
        }catch (RuntimeException e){
          System.out.println(e.getMessage());
        }
