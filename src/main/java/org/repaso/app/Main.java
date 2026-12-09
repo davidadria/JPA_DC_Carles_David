@@ -1,9 +1,13 @@
 package org.repaso.app;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import org.repaso.hibernate.Metodos;
+
 public class Main {
     static void main() {
+        Metodos m = new Metodos();
 
+        // metodo A
+        m.filtrarAnioEstreno(2024); // 2
+        m.filtrarAnioEstreno(2018); // 0
     }
 }
